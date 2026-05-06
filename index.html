@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunCart | Summer Essentials Store</title>
+    <!-- Tailwind and DaisyUI CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .page { display: none; }
+        .page-active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 glass-nav shadow-sm">
+        <div class="navbar container mx-auto px-4 md:px-8">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+                    </div>
+                    <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="showPage('products')">Products</a></li>
+                        <li><a onclick="showPage('profile')">My Profile</a></li>
+                    </ul>
+                </div>
+                <a class="btn btn-ghost text-2xl font-black text-orange-500 tracking-tighter" onclick="showPage('home')">SUNCART</a>
+            </div>
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1 font-medium">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('products')">Products</a></li>
+                    <li><a onclick="showPage('profile')">My Profile</a></li>
+                </ul>
+            </div>
+            <div class="navbar-end gap-2" id="nav-auth-section">
+                <!-- Logged Out State (Default) -->
+                <button class="btn btn-ghost btn-sm" onclick="showPage('login')">Login</button>
+                <button class="btn btn-primary btn-sm rounded-full" onclick="showPage('register')">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HOME PAGE -->
+        <section id="home" class="page page-active">
+            <!-- Hero Section -->
+            <div class="hero min-h-[70vh] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=2073');">
+                <div class="hero-overlay bg-opacity-40"></div>
+                <div class="hero-content text-center text-neutral-content">
+                    <div class="max-w-md">
+                        <h1 class="mb-5 text-6xl font-black uppercase tracking-tighter italic">Summer Sale</h1>
+                        <p class="mb-5 text-2xl font-bold text-yellow-300 drop-shadow-md">Up to 50% OFF | Hot Deals 🔥</p>
+                        <button class="btn btn-orange-500 bg-orange-500 border-none text-white hover:bg-orange-600 rounded-full px-8" onclick="showPage('products')">Shop Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Products -->
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="text-3xl font-black mb-8 border-l-4 border-orange-500 pl-4 uppercase">Popular Products</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="card bg-white shadow-xl hover:shadow-2xl transition-all group">
+                        <figure class="px-4 pt-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=1000" alt="Product" class="rounded-xl group-hover:scale-110 transition-transform duration-500 h-64 object-cover w-full" />
+                        </figure>
+                        <div class="card-body items-center text-center">
+                            <h2 class="card-title font-bold">Summer Sunglasses</h2>
+                            <div class="rating rating-sm">
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                            </div>
+                            <p class="text-2xl font-black text-orange-500">$25.00</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary rounded-full btn-wide" onclick="handleProtectedAction()">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card bg-white shadow-xl hover:shadow-2xl transition-all group">
+                        <figure class="px-4 pt-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=1000" alt="Product" class="rounded-xl group-hover:scale-110 transition-transform duration-500 h-64 object-cover w-full" />
+                        </figure>
+                        <div class="card-body items-center text-center">
+                            <h2 class="card-title font-bold">Linen Summer Shirt</h2>
+                            <div class="rating rating-sm">
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                            </div>
+                            <p class="text-2xl font-black text-orange-500">$45.00</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary rounded-full btn-wide" onclick="handleProtectedAction()">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card bg-white shadow-xl hover:shadow-2xl transition-all group">
+                        <figure class="px-4 pt-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=1000" alt="Product" class="rounded-xl group-hover:scale-110 transition-transform duration-500 h-64 object-cover w-full" />
+                        </figure>
+                        <div class="card-body items-center text-center">
+                            <h2 class="card-title font-bold">Beach Hat</h2>
+                            <div class="rating rating-sm">
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                                <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                            </div>
+                            <p class="text-2xl font-black text-orange-500">$15.00</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary rounded-full btn-wide" onclick="handleProtectedAction()">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Sections -->
+            <div class="bg-orange-50 py-16">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-black mb-12 text-center uppercase">Summer Care Tips</h2>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <div class="badge badge-lg badge-outline p-6 hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Stay Hydrated 💧</div>
+                        <div class="badge badge-lg badge-outline p-6 hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Apply Sunscreen ☀️</div>
+                        <div class="badge badge-lg badge-outline p-6 hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">Wear Light Clothing 👕</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAILS (PROTECTED) -->
+        <section id="product-details" class="page container mx-auto px-4 py-16">
+            <div class="flex flex-col lg:flex-row gap-12 items-center bg-white p-8 rounded-3xl shadow-2xl">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=1000" class="rounded-3xl w-full shadow-lg" />
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <div class="badge badge-secondary uppercase tracking-widest">Premium Collection</div>
+                    <h1 class="text-5xl font-black">Summer Pro Sunglasses</h1>
+                    <div class="flex items-center gap-4">
+                        <div class="rating">
+                            <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                            <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                            <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                            <input type="radio" class="mask mask-star-2 bg-orange-400" checked />
+                            <input type="radio" class="mask mask-star-2 bg-orange-400" />
+                        </div>
+                        <span class="text-sm opacity-60">(124 Reviews)</span>
+                    </div>
+                    <p class="text-4xl font-black text-orange-500">$25.00</p>
+                    <p class="text-lg opacity-80 leading-relaxed">Experience the ultimate summer style with our Premium Pro Sunglasses. Designed for UV protection and maximum comfort, these are your perfect beach companion.</p>
+                    <div class="divider"></div>
+                    <div class="flex gap-4">
+                        <button class="btn btn-primary btn-lg flex-grow rounded-full shadow-lg">Add to Cart</button>
+                        <button class="btn btn-outline btn-lg btn-square rounded-full">❤</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN PAGE -->
+        <section id="login" class="page min-h-[80vh] flex items-center justify-center py-12">
+            <div class="card w-full max-w-md bg-white shadow-2xl">
+                <div class="card-body">
+                    <h2 class="text-3xl font-black text-center mb-6 uppercase tracking-tighter">Login to SunCart</h2>
+                    <form onsubmit="handleAuth(event, 'login')">
+                        <div class="form-control mb-4">
+                            <label class="label font-bold"><span class="label-text">Email</span></label>
+                            <input type="email" placeholder="Enter your email" class="input input-bordered rounded-full" required />
+                        </div>
+                        <div class="form-control mb-6">
+                            <label class="label font-bold"><span class="label-text">Password</span></label>
+                            <input type="password" placeholder="••••••••" class="input input-bordered rounded-full" required />
+                        </div>
+                        <button class="btn btn-primary w-full rounded-full text-lg shadow-lg">Login Now</button>
+                    </form>
+                    <div class="divider font-medium opacity-50">OR</div>
+                    <button class="btn btn-outline w-full rounded-full gap-3 shadow-sm hover:shadow-md transition-all" onclick="handleSocialAuth('Google')">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Sign in with Google
+                    </button>
+                    <p class="mt-6 text-center text-sm">Don't have an account? <a class="link link-primary font-bold" onclick="showPage('register')">Register here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTER PAGE -->
+        <section id="register" class="page min-h-[80vh] flex items-center justify-center py-12">
+            <div class="card w-full max-w-md bg-white shadow-2xl">
+                <div class="card-body">
+                    <h2 class="text-3xl font-black text-center mb-6 uppercase tracking-tighter">Join SunCart</h2>
+                    <form onsubmit="handleAuth(event, 'register')">
+                        <div class="form-control mb-4">
+                            <label class="label font-bold"><span class="label-text">Name</span></label>
+                            <input type="text" placeholder="Your Full Name" class="input input-bordered rounded-full" required />
+                        </div>
+                        <div class="form-control mb-4">
+                            <label class="label font-bold"><span class="label-text">Email</span></label>
+                            <input type="email" placeholder="Your Email" class="input input-bordered rounded-full" required />
+                        </div>
+                        <div class="form-control mb-4">
+                            <label class="label font-bold"><span class="label-text">Photo URL</span></label>
+                            <input type="url" placeholder="https://image-link.com" class="input input-bordered rounded-full" />
+                        </div>
+                        <div class="form-control mb-6">
+                            <label class="label font-bold"><span class="label-text">Password</span></label>
+                            <input type="password" placeholder="Create a password" class="input input-bordered rounded-full" required />
+                        </div>
+                        <button class="btn btn-primary w-full rounded-full text-lg shadow-lg">Register Account</button>
+                    </form>
+                    <div class="divider font-medium opacity-50">OR</div>
+                    <button class="btn btn-outline w-full rounded-full gap-3 shadow-sm hover:shadow-md transition-all" onclick="handleSocialAuth('Google')">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Register with Google
+                    </button>
+                    <p class="mt-6 text-center text-sm">Already have an account? <a class="link link-primary font-bold" onclick="showPage('login')">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILE PAGE (PLACEHOLDER) -->
+        <section id="profile" class="page container mx-auto px-4 py-16 text-center">
+            <h1 class="text-4xl font-black mb-4">My Profile</h1>
+            <div class="avatar mb-6">
+                <div class="w-24 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2 shadow-lg">
+                    <img src="https://ui-avatars.com/api/?name=User" />
+                </div>
+            </div>
+            <p class="text-xl font-bold">Authenticated User Content</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer p-10 bg-slate-900 text-slate-300">
+        <aside>
+            <h2 class="text-2xl font-black text-orange-500">SUNCART</h2>
+            <p>Your ultimate summer store since 2026.<br/>Delivering freshness to your doorstep.</p>
+        </aside> 
+        <nav>
+            <h6 class="footer-title text-white">Services</h6> 
+            <a class="link link-hover">Branding</a>
+            <a class="link link-hover">Design</a>
+            <a class="link link-hover">Marketing</a>
+        </nav> 
+        <nav>
+            <h6 class="footer-title text-white">Company</h6> 
+            <a class="link link-hover">About us</a>
+            <a class="link link-hover">Contact</a>
+            <a class="link link-hover">Jobs</a>
+        </nav> 
+        <nav>
+            <h6 class="footer-title text-white">Legal</h6> 
+            <a class="link link-hover">Privacy policy</a>
+            <a class="link link-hover">Terms of use</a>
+            <a class="link link-hover">Cookie policy</a>
+        </nav>
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        let isLoggedIn = false;
+        let intendedPage = 'home';
+
+        function showPage(pageId) {
+            // Check Protected Route
+            if ((pageId === 'product-details' || pageId === 'profile') && !isLoggedIn) {
+                intendedPage = pageId;
+                alert('Please login first to access this page!');
+                showPage('login');
+                return;
+            }
+
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('page-active'));
+            // Show requested page
+            const activePage = document.getElementById(pageId);
+            if (activePage) activePage.classList.add('page-active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function handleProtectedAction() {
+            showPage('product-details');
+        }
+
+        function handleAuth(e, type) {
+            e.preventDefault();
+            isLoggedIn = true;
+            updateNavbar();
+            alert(`${type === 'login' ? 'Login' : 'Registration'} Successful!`);
+            
+            if (type === 'register') {
+                showPage('login');
+            } else {
+                showPage(intendedPage);
+                intendedPage = 'home';
+            }
+        }
+
+        function handleSocialAuth(provider) {
+            isLoggedIn = true;
+            updateNavbar();
+            alert(`Logged in with ${provider} successfully!`);
+            showPage(intendedPage);
+            intendedPage = 'home';
+        }
+
+        function handleLogout() {
+            isLoggedIn = false;
+            updateNavbar();
+            alert('Logged out safely!');
+            showPage('home');
+        }
+
+        function updateNavbar() {
+            const authSection = document.getElementById('nav-auth-section');
+            if (isLoggedIn) {
+                authSection.innerHTML = `
+                    <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar shadow-sm ring ring-primary ring-offset-2">
+                            <div class="w-10 rounded-full">
+                                <img src="https://ui-avatars.com/api/?name=User" />
+                            </div>
+                        </div>
+                        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-xl bg-base-100 rounded-box w-52">
+                            <li><a onclick="showPage('profile')">Profile</a></li>
+                            <li><a onclick="handleLogout()">Logout</a></li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                authSection.innerHTML = `
+                    <button class="btn btn-ghost btn-sm" onclick="showPage('login')">Login</button>
+                    <button class="btn btn-primary btn-sm rounded-full" onclick="showPage('register')">Register</button>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
